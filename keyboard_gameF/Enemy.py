@@ -47,6 +47,7 @@ class Enemy(pygame.sprite.Sprite):
             self.anime_timer = 0
         self.image = self.walkR[self.walk_frame_index]
 
+    #左行走动画循环函数
     def walkL_anim(self):
         if self.anime_timer >= self.anim_speed:
             self.walk_frame_index = (self.walk_frame_index + 1)%len(self.walkL)
@@ -55,7 +56,6 @@ class Enemy(pygame.sprite.Sprite):
 
 
     #子弹与敌人碰撞检测函数
-
     def check_attack_bullet(self,bullet):
         hit_bullet = pygame.sprite.spritecollide(
             self,
@@ -66,9 +66,15 @@ class Enemy(pygame.sprite.Sprite):
         if hit_bullet:
             # pygame.sprite.spritecollide() 会返回一个列表，表内存储所有撞到敌人的子弹
             self.health -= len(hit_bullet)
+            if self.x_speed <= 0:
+                self.rect.x += 6
+            if self.x_speed >0:
+                self.x_speed = -self.x_speed
             
         if self.health <= 0:
             self.kill()
+            print('YOU HAD KILLED THE BOSS')
+
 
     def update(self):
         self.rect.x += self.x_speed

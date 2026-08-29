@@ -10,9 +10,12 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 #platform_image_path = os.path.join(BASE_DIR,'background.png')
 
+
+
 pygame.init()
 screen = pygame.display.set_mode((800, 600))
 
+#载入背景组图
 background_images = [
     pygame.image.load(os.path.join(BASE_DIR,'backgrounds','sky.png')).convert_alpha(),
     pygame.image.load(os.path.join(BASE_DIR,'backgrounds','mountain.png')).convert_alpha(),
@@ -22,6 +25,7 @@ background_images = [
 ]
 
 background_images = [
+    #pygme.transform.scale(原图，(目标宽度，目标高度))用于缩放图片
     pygame.transform.scale(image,(800,600))
     for image in background_images
 
@@ -39,22 +43,14 @@ clock = pygame.time.Clock()
 
 #平台组
 platform_group = pygame.sprite.Group()
-platform_group.add(platform(topleft=(400,400),plat_length=400))
-platform_group.add(platform(topleft=(250,250)))
-platform_group.add(platform(topleft=(100,150)))
-platform_group.add(platform(topleft=(50,400)))
+platform_group.add(platform(topleft_point=(400,400),plat_length=400))
+platform_group.add(platform(topleft_point=(250,250)))
+platform_group.add(platform(topleft_point=(100,150)))
+platform_group.add(platform(topleft_point=(50,400)))
 
 #子弹组
 bullet_group = pygame.sprite.Group()
 
-#检测子弹与敌人的碰撞
-'''def check_bullet_enemy_collision():
-    pygame.sprite.groupcollide(
-        bullet_group,
-        enemy_group,
-        True,
-        True
-    )'''
 
 #创建玩家组，并创建一个玩家player,其中bulet_group是为了在该玩家组Player.py 中的 player里面传入子弹组
 player_group = pygame.sprite.GroupSingle(player((100,100),bullet_group))#这个是为了让玩家只能有一个，GroupSingle是一个特殊的组，只能有一个精灵
@@ -74,6 +70,7 @@ while running:
             if event.key == pygame.K_SPACE:
                 space_flag = True 
 
+    #画入背景
     for image in background_images:
         screen.blit(image,(0,0))
 
